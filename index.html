@@ -1,0 +1,474 @@
+<!DOCTYPE html>
+<html lang="hu">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>HEDA-SPED Kft. — Gépi földmunka, tereprendezés, bontás</title>
+<meta name="description" content="HEDA-SPED Kft. — gépi földmunka, tereprendezés, árokásás, csatornázás és bontási munkák Sárospatakon és környékén, 2012 óta.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Work+Sans:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+
+/* ============ TOKENS ============ */
+:root{
+  --soil-900:#211611;
+  --soil-800:#2B1D16;
+  --soil-700:#3D2A1E;
+  --clay-500:#B5502A;
+  --clay-400:#CD6A3F;
+  --yellow-400:#E8B93A;
+  --sand-100:#EFE6D6;
+  --sand-050:#FAF5EA;
+  --steel-300:#8C8378;
+  --ink-900:#1D1712;
+
+  --display: 'Bebas Neue', 'Arial Narrow', sans-serif;
+  --body: 'Work Sans', -apple-system, sans-serif;
+  --mono: 'JetBrains Mono', monospace;
+
+  --container: 1180px;
+}
+
+*{margin:0;padding:0;box-sizing:border-box;}
+html{scroll-behavior:smooth;}
+body{
+  font-family:var(--body);
+  background:var(--sand-050);
+  color:var(--ink-900);
+  line-height:1.5;
+  overflow-x:hidden;
+}
+a{color:inherit;text-decoration:none;}
+img,svg{display:block;max-width:100%;}
+.wrap{max-width:var(--container);margin:0 auto;padding:0 32px;}
+.eyebrow{
+  font-family:var(--mono);
+  font-size:12.5px;
+  letter-spacing:.14em;
+  text-transform:uppercase;
+  font-weight:600;
+}
+h1,h2,h3{
+  font-family:var(--display);
+  font-weight:400;
+  letter-spacing:.01em;
+  line-height:.95;
+  text-transform:uppercase;
+}
+@media (prefers-reduced-motion: reduce){
+  *{animation-duration:.001ms !important;animation-iteration-count:1 !important;transition-duration:.001ms !important;scroll-behavior:auto !important;}
+}
+:focus-visible{outline:3px solid var(--yellow-400);outline-offset:3px;}
+
+/* ============ HEADER ============ */
+header{
+  position:sticky;top:0;z-index:50;
+  background:var(--soil-900);
+  border-bottom:1px solid rgba(232,185,58,.18);
+}
+.nav{
+  display:flex;align-items:center;justify-content:space-between;
+  padding:18px 32px;max-width:var(--container);margin:0 auto;
+}
+.logo{
+  font-family:var(--display);
+  font-size:26px;
+  color:var(--sand-050);
+  letter-spacing:.02em;
+}
+.logo span{color:var(--yellow-400);}
+.nav-links{display:flex;gap:34px;list-style:none;}
+.nav-links a{
+  font-family:var(--mono);
+  font-size:12px;letter-spacing:.1em;text-transform:uppercase;
+  color:var(--sand-100);opacity:.8;
+  transition:opacity .2s, color .2s;
+  padding:4px 0; border-bottom:1px solid transparent;
+}
+.nav-links a:hover{opacity:1;color:var(--yellow-400);border-color:var(--yellow-400);}
+.nav-cta{
+  font-family:var(--mono);font-size:12.5px;font-weight:600;
+  color:var(--soil-900);background:var(--yellow-400);
+  padding:9px 16px;letter-spacing:.06em;
+  border-radius:2px;
+  transition:transform .15s, background .2s;
+  white-space:nowrap;
+}
+.nav-cta:hover{background:var(--clay-400);transform:translateY(-1px);}
+.burger{display:none;}
+
+/* ============ HERO ============ */
+.hero{
+  position:relative;
+  background:var(--soil-900);
+  color:var(--sand-050);
+  overflow:hidden;
+  padding:88px 0 0;
+}
+.hero-grid{
+  display:grid;grid-template-columns:1.05fr .95fr;
+  align-items:center; gap:40px;
+  max-width:var(--container);margin:0 auto;padding:0 32px;
+  position:relative;z-index:2;
+}
+.hero-eyebrow{color:var(--yellow-400);margin-bottom:22px;display:flex;align-items:center;gap:10px;}
+.hero-eyebrow::before{content:"";width:26px;height:2px;background:var(--yellow-400);display:inline-block;}
+.hero h1{
+  font-size:clamp(46px,6.4vw,84px);
+  color:var(--sand-050);
+  margin-bottom:22px;
+}
+.hero h1 em{font-style:normal;color:var(--clay-400);}
+.hero p.lead{
+  font-size:18px;max-width:480px;color:var(--sand-100);opacity:.88;
+  margin-bottom:34px;
+}
+.hero-actions{display:flex;gap:16px;flex-wrap:wrap;margin-bottom:56px;}
+.btn{
+  font-family:var(--mono);font-size:13px;font-weight:600;letter-spacing:.06em;
+  padding:15px 26px;border-radius:2px;display:inline-flex;align-items:center;gap:10px;
+  transition:transform .15s ease, box-shadow .2s ease;
+}
+.btn-primary{background:var(--clay-500);color:var(--sand-050);}
+.btn-primary:hover{transform:translateY(-2px);box-shadow:0 10px 24px -8px rgba(181,80,42,.55);}
+.btn-ghost{border:1px solid rgba(250,245,234,.35);color:var(--sand-050);}
+.btn-ghost:hover{border-color:var(--yellow-400);color:var(--yellow-400);transform:translateY(-2px);}
+
+/* topographic hero art */
+.terrain-wrap{position:relative;height:420px;}
+.terrain-wrap svg{width:100%;height:100%;}
+.terrain-line{
+  fill:none;stroke:var(--clay-400);stroke-width:1.4;opacity:.55;
+  stroke-dasharray:1400;stroke-dashoffset:1400;
+  animation:draw 2.2s cubic-bezier(.2,.7,.2,1) forwards;
+}
+.terrain-line.flat{stroke:var(--yellow-400);opacity:.9;stroke-width:2;}
+@keyframes draw{to{stroke-dashoffset:0;}}
+.terrain-line:nth-child(1){animation-delay:.05s;}
+.terrain-line:nth-child(2){animation-delay:.18s;}
+.terrain-line:nth-child(3){animation-delay:.31s;}
+.terrain-line:nth-child(4){animation-delay:.44s;}
+.terrain-line:nth-child(5){animation-delay:.57s;}
+.terrain-line:nth-child(6){animation-delay:.7s;}
+
+/* ============ NAMEPLATE STRIP (signature element) ============ */
+.plate-section{background:var(--soil-800);padding:26px 0 40px;}
+.plate{
+  background:linear-gradient(155deg,#4a4038 0%,#2c2620 45%,#3a332b 100%);
+  border-radius:6px;
+  padding:22px 28px;
+  position:relative;
+  box-shadow:inset 0 1px 0 rgba(255,255,255,.08), inset 0 -2px 6px rgba(0,0,0,.5), 0 14px 30px -14px rgba(0,0,0,.7);
+  display:flex;flex-wrap:wrap;gap:28px 48px;align-items:center;justify-content:space-between;
+}
+.rivet{
+  position:absolute;width:9px;height:9px;border-radius:50%;
+  background:radial-gradient(circle at 35% 30%, #d8d0c4, #6b6259 60%, #2c2620 100%);
+  box-shadow:0 1px 1px rgba(0,0,0,.6);
+}
+.rivet.tl{top:10px;left:10px;} .rivet.tr{top:10px;right:10px;}
+.rivet.bl{bottom:10px;left:10px;} .rivet.br{bottom:10px;right:10px;}
+.plate-item{font-family:var(--mono);}
+.plate-item .k{
+  font-size:10.5px;letter-spacing:.14em;text-transform:uppercase;
+  color:rgba(239,230,214,.55);margin-bottom:6px;
+}
+.plate-item .v{
+  font-size:15px;color:var(--sand-050);letter-spacing:.03em;font-weight:500;
+  text-shadow:0 1px 0 rgba(0,0,0,.6), 0 -1px 0 rgba(255,255,255,.06);
+}
+
+/* ============ SERVICES ============ */
+.section{padding:96px 0;}
+.section-head{max-width:640px;margin-bottom:56px;}
+.section-head .eyebrow{color:var(--clay-500);margin-bottom:14px;}
+.section-head h2{font-size:clamp(32px,4.2vw,52px);color:var(--ink-900);}
+.section-head p{margin-top:16px;font-size:16.5px;color:#4a4038;}
+
+.services{background:var(--sand-100);}
+.service-grid{
+  display:grid;grid-template-columns:repeat(3,1fr);gap:1px;
+  background:rgba(29,23,18,.1);
+  border:1px solid rgba(29,23,18,.1);
+}
+.service-card{
+  background:var(--sand-100);
+  padding:36px 30px 32px;
+  transition:background .25s ease;
+}
+.service-card:hover{background:var(--sand-050);}
+.service-icon{width:42px;height:42px;margin-bottom:22px;color:var(--clay-500);}
+.service-card h3{
+  font-family:var(--body);font-weight:700;text-transform:none;
+  font-size:18px;letter-spacing:0;margin-bottom:10px;color:var(--ink-900);
+}
+.service-card p{font-size:14.5px;color:#5a5048;}
+
+/* ============ ABOUT ============ */
+.about{background:var(--sand-050);}
+.about-grid{display:grid;grid-template-columns:.95fr 1.05fr;gap:64px;align-items:start;}
+.about-copy p{font-size:16.5px;color:#3a332b;margin-bottom:18px;max-width:520px;}
+.about-copy p:last-child{margin-bottom:0;}
+.stat-col{display:flex;flex-direction:column;gap:0;border-top:1px solid rgba(29,23,18,.14);}
+.stat-row{
+  display:flex;justify-content:space-between;align-items:baseline;
+  padding:22px 0;border-bottom:1px solid rgba(29,23,18,.14);
+}
+.stat-row .num{font-family:var(--display);font-size:40px;color:var(--clay-500);}
+.stat-row .label{font-family:var(--mono);font-size:12px;letter-spacing:.08em;text-transform:uppercase;color:#5a5048;text-align:right;max-width:220px;}
+
+/* ============ LEADERSHIP ============ */
+.leadership{background:var(--soil-900);color:var(--sand-050);}
+.leadership .section-head .eyebrow{color:var(--yellow-400);}
+.leadership .section-head h2{color:var(--sand-050);}
+.leadership .section-head p{color:var(--sand-100);opacity:.8;}
+.people{display:grid;grid-template-columns:repeat(2,1fr);gap:1px;background:rgba(250,245,234,.14);border:1px solid rgba(250,245,234,.14);}
+.person{background:var(--soil-900);padding:38px 34px;}
+.person .role{font-family:var(--mono);font-size:11.5px;letter-spacing:.12em;text-transform:uppercase;color:var(--yellow-400);margin-bottom:14px;}
+.person h3{font-family:var(--body);text-transform:none;font-weight:700;font-size:22px;letter-spacing:0;color:var(--sand-050);}
+
+/* ============ CONTACT ============ */
+.contact{background:var(--sand-100);}
+.contact-grid{display:grid;grid-template-columns:1.1fr .9fr;gap:0;border:1px solid rgba(29,23,18,.14);}
+.contact-main{padding:56px 48px;background:var(--sand-050);}
+.contact-main h2{font-size:clamp(30px,3.6vw,44px);margin-bottom:20px;color:var(--ink-900);}
+.contact-main p{font-size:16px;color:#4a4038;max-width:440px;margin-bottom:32px;}
+.contact-links{display:flex;flex-direction:column;gap:16px;}
+.contact-link{
+  display:flex;align-items:center;gap:14px;font-family:var(--mono);font-size:16px;font-weight:500;
+  padding:16px 20px;border:1px solid rgba(29,23,18,.16);border-radius:2px;
+  transition:border-color .2s, background .2s, transform .15s;
+  color:var(--ink-900);
+}
+.contact-link:hover{border-color:var(--clay-500);background:var(--sand-100);transform:translateX(4px);}
+.contact-link .ico{width:20px;height:20px;color:var(--clay-500);flex-shrink:0;}
+.contact-side{
+  background:var(--soil-900);color:var(--sand-050);padding:56px 44px;
+  display:flex;flex-direction:column;justify-content:space-between;
+}
+.contact-side .eyebrow{color:var(--yellow-400);margin-bottom:16px;}
+.address-block{font-size:18px;line-height:1.5;margin-bottom:40px;}
+.address-block .country{opacity:.6;font-family:var(--mono);font-size:12px;letter-spacing:.1em;text-transform:uppercase;margin-top:10px;}
+.hours{font-family:var(--mono);font-size:13px;color:var(--sand-100);opacity:.75;line-height:1.9;}
+
+/* ============ FOOTER ============ */
+footer{background:var(--soil-900);color:var(--sand-100);padding:30px 0;}
+.foot-row{display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:12px;}
+.foot-row p{font-family:var(--mono);font-size:11.5px;letter-spacing:.05em;opacity:.55;}
+
+/* ============ RESPONSIVE ============ */
+@media (max-width:920px){
+  .nav-links{display:none;}
+  .hero-grid{grid-template-columns:1fr;}
+  .terrain-wrap{height:260px;order:-1;}
+  .service-grid{grid-template-columns:1fr 1fr;}
+  .about-grid{grid-template-columns:1fr;gap:40px;}
+  .people{grid-template-columns:1fr;}
+  .contact-grid{grid-template-columns:1fr;}
+  .plate{flex-direction:column;align-items:flex-start;}
+}
+@media (max-width:560px){
+  .wrap,.nav{padding-left:20px;padding-right:20px;}
+  .service-grid{grid-template-columns:1fr;}
+  .hero h1{font-size:44px;}
+  .section{padding:64px 0;}
+  .contact-main,.contact-side{padding:36px 24px;}
+}
+</style>
+</head>
+<body>
+
+<header>
+  <nav class="nav wrap" style="padding-left:0;padding-right:0;">
+    <div class="logo">HEDA<span>-</span>SPED</div>
+    <ul class="nav-links">
+      <li><a href="#szolgaltatasok">Szolgáltatások</a></li>
+      <li><a href="#rolunk">Rólunk</a></li>
+      <li><a href="#vezetes">Vezetés</a></li>
+      <li><a href="#kapcsolat">Kapcsolat</a></li>
+    </ul>
+    <a class="nav-cta" href="tel:+36308625933">+36 30 862 5933</a>
+  </nav>
+</header>
+
+<section class="hero">
+  <div class="hero-grid">
+    <div>
+      <div class="eyebrow hero-eyebrow">Gépi földmunka Sárospatakon, 2012 óta</div>
+      <h1>Előkészítjük a terepet, <em>mielőtt</em> bárki más nekilátna.</h1>
+      <p class="lead">A HEDA-SPED Kft. földmunkával, tereprendezéssel, árok- és csatornaépítéssel, valamint bontással foglalkozik — a tervezéstől az átadásig egy kézben tartva a munkát.</p>
+      <div class="hero-actions">
+        <a class="btn btn-primary" href="tel:+36308625933">Hívjon minket</a>
+        <a class="btn btn-ghost" href="#szolgaltatasok">Szolgáltatások megtekintése</a>
+      </div>
+    </div>
+    <div class="terrain-wrap" aria-hidden="true">
+      <svg viewBox="0 0 480 420" preserveAspectRatio="xMidYMid meet">
+        <path class="terrain-line" d="M0,80 C60,40 110,120 170,90 C230,60 260,140 320,110 C370,88 420,130 480,95" />
+        <path class="terrain-line" d="M0,140 C70,100 120,175 180,150 C240,120 270,190 330,165 C380,145 430,180 480,150" />
+        <path class="terrain-line" d="M0,200 C65,170 130,225 190,205 C250,180 280,235 340,215 C390,198 435,225 480,205" />
+        <path class="terrain-line" d="M0,255 C75,235 130,275 195,258 C255,240 285,280 345,265 C395,250 440,272 480,258" />
+        <path class="terrain-line" d="M0,305 C80,292 140,315 200,305 C260,292 295,318 350,308 C400,298 440,312 480,304" />
+        <path class="terrain-line flat" d="M0,350 L480,350" />
+      </svg>
+    </div>
+  </div>
+</section>
+
+<div class="plate-section">
+  <div class="wrap">
+    <div class="plate">
+      <span class="rivet tl"></span><span class="rivet tr"></span><span class="rivet bl"></span><span class="rivet br"></span>
+      <div class="plate-item">
+        <div class="k">Cégnév</div>
+        <div class="v">HEDA-SPED Kft.</div>
+      </div>
+      <div class="plate-item">
+        <div class="k">Alapítva</div>
+        <div class="v">2012.10.25</div>
+      </div>
+      <div class="plate-item">
+        <div class="k">Cégjegyzékszám</div>
+        <div class="v">05-09-024926</div>
+      </div>
+      <div class="plate-item">
+        <div class="k">Adószám</div>
+        <div class="v">24155300-2-05</div>
+      </div>
+      <div class="plate-item">
+        <div class="k">Főtevékenység</div>
+        <div class="v">TEÁOR 4312</div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<section class="section services" id="szolgaltatasok">
+  <div class="wrap">
+    <div class="section-head">
+      <div class="eyebrow">Tevékenységi kör</div>
+      <h2>Amit a helyszínen elvégzünk</h2>
+      <p>Az építési terület előkészítésétől a bontásig — gépparkkal és tapasztalattal a teljes munkafolyamathoz.</p>
+    </div>
+    <div class="service-grid">
+
+      <div class="service-card">
+        <svg class="service-icon" viewBox="0 0 42 42" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M4 30 L16 30 L16 20 L27 12 L34 18 L24 26 L24 34 L4 34 Z"/><path d="M4 30 L4 34"/></svg>
+        <h3>Gépi földmunka</h3>
+        <p>Kotrás, tereprendezés és anyagmozgatás célgépekkel, kis és nagy volumenű munkákhoz egyaránt.</p>
+      </div>
+
+      <div class="service-card">
+        <svg class="service-icon" viewBox="0 0 42 42" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M5 30 C13 22 18 34 26 26 C31 21 34 24 37 20"/><path d="M5 34 L37 34"/></svg>
+        <h3>Tereprendezés</h3>
+        <p>Egyenetlen, feltöltésre vagy építésre alkalmatlan területek szintbe hozása és rendezése.</p>
+      </div>
+
+      <div class="service-card">
+        <svg class="service-icon" viewBox="0 0 42 42" fill="none" stroke="currentColor" stroke-width="1.6"><rect x="6" y="8" width="30" height="26" rx="1"/><path d="M6 20 L36 20 M18 8 L18 34"/></svg>
+        <h3>Építési terület előkészítése</h3>
+        <p>A kivitelezés megkezdéséhez szükséges terepmunkák, alapozási előkészítés teljes körűen.</p>
+      </div>
+
+      <div class="service-card">
+        <svg class="service-icon" viewBox="0 0 42 42" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M5 14 L37 14 L33 28 L9 28 Z"/><path d="M21 28 L21 36 M14 36 L28 36"/></svg>
+        <h3>Árokásás, csatornázás</h3>
+        <p>Vízelvezető árkok, csatornák kialakítása és karbantartása belterületen és mezőgazdasági földeken.</p>
+      </div>
+
+      <div class="service-card">
+        <svg class="service-icon" viewBox="0 0 42 42" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M12 6 L30 6 L30 18 L36 24 L30 30 L30 36 L12 36 L12 30 L6 24 L12 18 Z"/></svg>
+        <h3>Bontási munkák</h3>
+        <p>Épületek, melléképítmények és burkolatok bontása, a terület elhordásra kész állapotba hozásával.</p>
+      </div>
+
+      <div class="service-card">
+        <svg class="service-icon" viewBox="0 0 42 42" fill="none" stroke="currentColor" stroke-width="1.6"><circle cx="21" cy="21" r="16"/><path d="M21 12 L21 21 L28 25"/></svg>
+        <h3>Helyszíni felmérés</h3>
+        <p>Ingyenes helyszíni bejárás és árajánlat a munka megkezdése előtt, pontos ütemezéssel.</p>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<section class="section about" id="rolunk">
+  <div class="wrap about-grid">
+    <div class="about-copy">
+      <div class="eyebrow" style="color:var(--clay-500);margin-bottom:14px;">Rólunk</div>
+      <h3 style="font-size:clamp(30px,3.8vw,44px);margin-bottom:22px;">Sárospataki székhelyű, családi vezetésű vállalkozás</h3>
+      <p>A HEDA-SPED Korlátolt Felelősségű Társaság 2012 óta végez gépi földmunkát, tereprendezést és bontási munkákat Sárospatakon és a környező településeken.</p>
+      <p>A céget Hegedüs Attila és Hegedüsné Koleszár Ildikó vezeti, akik a vállalkozás alapítása óta személyesen felügyelik a munkák kivitelezését — a felméréstől az átadásig.</p>
+    </div>
+    <div class="stat-col">
+      <div class="stat-row"><span class="num">2012</span><span class="label">Alapítás éve</span></div>
+      <div class="stat-row"><span class="num">05-09</span><span class="label">Cégbírósági<br>kód</span></div>
+      <div class="stat-row"><span class="num">4312</span><span class="label">TEÁOR<br>Főtevékenység</span></div>
+      <div class="stat-row"><span class="num">2</span><span class="label">Ügyvezető<br>tulajdonos</span></div>
+    </div>
+  </div>
+</section>
+
+<section class="section leadership" id="vezetes">
+  <div class="wrap">
+    <div class="section-head">
+      <div class="eyebrow">Vezetés és tulajdonosi kör</div>
+      <h2>Kit hív, ha felhívja a céget</h2>
+    </div>
+    <div class="people">
+      <div class="person">
+        <div class="role">Ügyvezető · Tulajdonos</div>
+        <h3>Hegedüs Attila</h3>
+      </div>
+      <div class="person">
+        <div class="role">Ügyvezető · Tulajdonos</div>
+        <h3>Hegedüsné Koleszár Ildikó</h3>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="section contact" id="kapcsolat">
+  <div class="wrap">
+    <div class="contact-grid">
+      <div class="contact-main">
+        <h2>Beszéljük meg a munkát</h2>
+        <p>Hívjon vagy írjon, és egyeztetünk egy helyszíni bejárást — mérettől függetlenül szívesen nézzük meg a terepet.</p>
+        <div class="contact-links">
+          <a class="contact-link" href="tel:+36308625933">
+            <svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M6 3 L9 3 L11 8 L8.5 9.5 C9.5 12.5 11.5 14.5 14.5 15.5 L16 13 L21 15 L21 18 C21 19.5 19.5 21 18 21 C10 21 3 14 3 6 C3 4.5 4.5 3 6 3 Z"/></svg>
+            +36 (30) 862-5933
+          </a>
+          <a class="contact-link" href="mailto:hegedus.gep@gmail.com">
+            <svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="3" y="5" width="18" height="14" rx="1.5"/><path d="M3 6 L12 13 L21 6"/></svg>
+            hegedus.gep@gmail.com
+          </a>
+        </div>
+      </div>
+      <div class="contact-side">
+        <div>
+          <div class="eyebrow">Székhely</div>
+          <div class="address-block">
+            3950 Sárospatak<br>Honvéd utca 6.
+            <div class="country">Magyarország</div>
+          </div>
+        </div>
+        <div class="hours">
+          HÉTFŐ – PÉNTEK · 07:00–17:00<br>
+          HELYSZÍNI EGYEZTETÉS ELŐZETES<br>BEJELENTKEZÉSSEL
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <div class="wrap foot-row">
+    <p>© 2026 HEDA-SPED Kft. · Cégjegyzékszám 05-09-024926 · Adószám 24155300-2-05</p>
+    <p>3950 Sárospatak, Honvéd utca 6.</p>
+  </div>
+</footer>
+
+</body>
+</html>
